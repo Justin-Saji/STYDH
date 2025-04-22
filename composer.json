@@ -1,0 +1,6 @@
+{
+    "require": {
+        "razorpay/razorpay": "2.8.7",
+        "tecnickcom/tcpdf": "6.6.2"
+    }
+}

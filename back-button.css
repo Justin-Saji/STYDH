@@ -1,0 +1,30 @@
+.back-button {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s;
+    font-size: 14px;
+    z-index: 100;
+}
+
+.back-button:hover {
+    background-color: #2980b9;
+}
+
+/* Responsive style */
+@media (max-width: 768px) {
+    .back-button {
+        top: 10px;
+        left: 10px;
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+} 

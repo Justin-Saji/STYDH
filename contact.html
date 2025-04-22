@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        .header {
+            background-color: rgb(58, 166, 216);
+            color: white;
+            padding: 30px;
+            font-size: 30px;
+            position: relative;
+        }
+        
+        .header p {
+            font-size: 20px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        .contact-info {
+            margin: 20px;
+            padding: 20px;
+            font-size: 18px;
+        }
+        .social-icons {
+            margin-top: 20px;
+        }
+        .social-icons a {
+            margin: 10px;
+            display: inline-block;
+        }
+        .social-icons img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .chatbot-prompt {
+            background-color: black;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: -5px;
+            font-size: 14px;
+        }
+        .chatbot-button {
+            bottom: 20px;
+            right: 20px;
+            background-color: rgb(52, 188, 206);
+            border-radius: 50%;
+            box-shadow: 0px 4px 6px rgba(118, 148, 155, 0.2);
+            cursor: pointer;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .chatbot-button img {
+            width: 50px;
+            height: 50px;
+        }
+
+        /* New Side Screen Chatbot Styles */
+        .chatbot-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .chatbot-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, rgb(52, 188, 206), rgb(58, 166, 216));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chatbot-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+            padding: 5px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .chatbot-header h2 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: #f5f7fb;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 18px;
+            border-radius: 15px;
+            margin: 5px 0;
+            font-size: 14px;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, rgb(52, 188, 206), rgb(58, 166, 216));
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .bot-message {
+            background-color: white;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .bot-message.with-options {
+            padding-bottom: 45px;
+        }
+
+        .message-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .option-button {
+            background-color: #e8f0fe;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.2s;
+        }
+
+        .option-button:hover {
+            background-color: #d0e0fd;
+        }
+
+        .chatbot-input-container {
+            padding: 20px;
+            background-color: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .chatbot-input:focus {
+            border-color: rgb(52, 188, 206);
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, rgb(52, 188, 206), rgb(58, 166, 216));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: transform 0.2s;
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            left: -50px;
+            background-color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        /* Back Button Styling */
+        .back-button {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.3s;
+            font-size: 16px;
+        }
+        
+        .back-button:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Animation for messages */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message {
+            animation: slideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+        Contact Us
+        <p>Get in touch with us anytime</p>
+    </div>
+    <div class="contact-info">
+        <p><strong>Website:</strong> Straight To Your Dream Home</p>
+        <p><strong>Email:</strong> straighttoyourdreamhome@gmail.com</p>
+        <p><strong>Phone No:</strong> 7306978298</p>
+    </div>
+
+    <div class="social-icons">
+        <h3>Join us with our social media platforms</h3>
+        <a href="https://www.instagram.com/"><img src="instagram.png" alt="Instagram"></a>
+        <a href="https://web.whatsapp.com/"><img src="whatsapp.png" alt="WhatsApp"></a>
+        <a href="https://www.facebook.com/"><img src="facebook.png" alt="Facebook"></a>
+        <a href="https://www.youtube.com/"><img src="youtube.png" alt="Youtube"></a>
+        <a href="https://x.com/?lang=en"><img src="X.png" alt="X"></a>
+    </div>
+
+    <div class="chatbot-container">
+        <div class="chatbot-prompt">I am your DreamBot. Ask your Queries!</div>
+        <div class="chatbot-button" onclick="toggleChatbot()">
+            <img src="chatbot.png" alt="Chatbot">
+        </div>
+    </div>
+
+    <!-- New Side Screen Chatbot -->
+    <div class="chatbot-screen" id="chatbotScreen">
+        <button class="close-button" onclick="toggleChatbot()">×</button>
+        <div class="chatbot-content">
+            <div class="chatbot-header">
+                <img src="chatbot.png" alt="DreamBot">
+                <h2>Welcome to DreamBot</h2>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    👋 Hello! Welcome to DreamBot. I'm your personal real estate assistant. How may I help you today?
+                    <div class="message-options">
+                        <button class="option-button" onclick="handleQuickReply('Show me new properties')">New Properties</button>
+                        <button class="option-button" onclick="handleQuickReply('Price ranges')">Price Ranges</button>
+                        <button class="option-button" onclick="handleQuickReply('Popular locations')">Locations</button>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+                <button class="send-button" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChatbot() {
+            const chatbotScreen = document.getElementById('chatbotScreen');
+            const chatbotPrompt = document.querySelector('.chatbot-prompt');
+            const chatbotButton = document.querySelector('.chatbot-button');
+            
+            chatbotScreen.style.display = chatbotScreen.style.display === 'block' ? 'none' : 'block';
+            chatbotPrompt.style.display = chatbotScreen.style.display === 'block' ? 'none' : 'block';
+            chatbotButton.style.display = chatbotScreen.style.display === 'block' ? 'none' : 'flex';
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function handleQuickReply(message) {
+            document.getElementById('chatbotInput').value = message;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const inputField = document.getElementById('chatbotInput');
+            const messagesContainer = document.getElementById('chatbotMessages');
+            const userMessage = inputField.value.trim();
+
+            if (userMessage) {
+                // Display user message
+                const userMessageElement = document.createElement('div');
+                userMessageElement.className = 'message user-message';
+                userMessageElement.textContent = userMessage;
+                messagesContainer.appendChild(userMessageElement);
+
+                // Generate chatbot response
+                const botMessageElement = document.createElement('div');
+                botMessageElement.className = 'message bot-message';
+                const response = getBotResponse(userMessage);
+                botMessageElement.innerHTML = response;
+                messagesContainer.appendChild(botMessageElement);
+
+                // Clear input field and scroll to the bottom
+                inputField.value = '';
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+        }
+
+        function getBotResponse(message) {
+            const lowerCaseMessage = message.toLowerCase();
+            
+            // Enhanced responses with emojis and quick reply options
+            if (lowerCaseMessage.includes('property') || lowerCaseMessage.includes('new properties')) {
+                return `🏠 Here are our latest properties:<br><br>
+                1. Modern Villa in Downtown - 4BHK<br>
+                2. Luxury Apartment with Sea View - 3BHK<br>
+                3. Smart Home in Green Valley - 2BHK<br><br>
+                Would you like to know more about any specific property?
+                <div class="message-options">
+                    <button class="option-button" onclick="handleQuickReply('Tell me about Modern Villa')">Modern Villa</button>
+                    <button class="option-button" onclick="handleQuickReply('Sea View Apartment details')">Sea View Apt</button>
+                    <button class="option-button" onclick="handleQuickReply('Smart Home details')">Smart Home</button>
+                </div>`;
+            } else if (lowerCaseMessage.includes('price') || lowerCaseMessage.includes('cost')) {
+                return `💰 Our properties are available in various price ranges:<br><br>
+                - Budget Homes: 2,00,000 - 5,00,000<br>
+                - Premium Homes: 5,00,000 - 10,00,000<br>
+                - Luxury Homes: 10,00,000+<br><br>
+                What's your preferred budget range?
+                <div class="message-options">
+                    <button class="option-button" onclick="handleQuickReply('Show budget homes')">Budget Homes</button>
+                    <button class="option-button" onclick="handleQuickReply('Show premium homes')">Premium Homes</button>
+                    <button class="option-button" onclick="handleQuickReply('Show luxury homes')">Luxury Homes</button>
+                </div>`;
+            } else if (lowerCaseMessage.includes('location')) {
+                return `📍 Popular locations in our portfolio:<br><br>
+                - Kaloor<br>
+                - Palarivattom<br>
+                - Vytilla<br>
+                - Chottanikara<br>
+                - Aluva<br><br>
+                Which location interests you?
+                <div class="message-options">
+                    <button class="option-button" onclick="handleQuickReply('Kaloor')">Kaloor</button>
+                    <button class="option-button" onclick="handleQuickReply('Palarivattom')">Palarivattom</button>
+                    <button class="option-button" onclick="handleQuickReply('Vytilla')">Vytilla</button>
+                    <button class="option-button" onclick="handleQuickReply('Chottanikara')">Chottanikara</button>
+                    <button class="option-button" onclick="handleQuickReply('Aluva')">Aluva</button>
+                </div>`;
+            } else if (lowerCaseMessage.includes('contact')) {
+                return `📞 Here's how you can reach us:<br><br>
+                Email: straight@dreamhome.com<br>
+                Phone: 7306978298<br>
+                Website: Straight To Your Dream Home<br><br>
+                How would you like to connect with us?
+                <div class="message-options">
+                    <button class="option-button" onclick="handleQuickReply('Schedule a call')">Schedule Call</button>
+                    <button class="option-button" onclick="handleQuickReply('Send email')">Send Email</button>
+                </div>`;
+            } else {
+                return `🏠 I'm here to help you find your dream home! You can ask me about:<br><br>
+                - Available Properties<br>
+                - Price Ranges<br>
+                - Locations<br>
+                - Contact Information<br><br>
+                What would you like to know?
+                <div class="message-options">
+                    <button class="option-button" onclick="handleQuickReply('Show me properties')">Properties</button>
+                    <button class="option-button" onclick="handleQuickReply('Price ranges')">Prices</button>
+                    <button class="option-button" onclick="handleQuickReply('Show locations')">Locations</button>
+                </div>`;
+            }
+        }
+    </script>
+</body>
+</html>
